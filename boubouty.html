@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"Comic Sans MS", cursive;
+
+background: repeating-linear-gradient(
+to bottom,
+#1e2a5a,
+#1e2a5a 40px,
+white 40px,
+white 80px
+);
+
+overflow:hidden;
+}
+
+.box{
+background:white;
+padding:45px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+h1{
+font-size:32px;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 30px;
+margin:10px;
+font-size:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yes{
+background:#3ec96b;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:relative;
+}
+
+.remark{
+position:absolute;
+bottom:30px;
+width:100%;
+text-align:center;
+font-size:20px;
+font-weight:bold;
+color:#8B0000;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>tata halwati thabini?</h1>
+
+<button id="yes" onclick="win()">YES</button>
+<button id="no">NO</button>
+
+</div>
+
+<div class="remark">
+Remark: you can have a treat if you choose the right choice
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+let yesSize = 20;
+
+noBtn.addEventListener("mouseover", function(){
+
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 60);
+
+noBtn.style.position="absolute";
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+
+/* YES تكبر */
+yesSize += 5;
+yesBtn.style.fontSize = yesSize + "px";
+yesBtn.style.padding = (10 + yesSize/4) + "px";
+
+});
+
+function win(){
+
+document.body.innerHTML = `
+<div style="
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Comic Sans MS;
+background: repeating-linear-gradient(
+to bottom,
+#1e2a5a,
+#1e2a5a 40px,
+white 40px,
+white 80px
+);
+text-align:center;
+">
+
+<h1 style="font-size:60px;">YOU WON 🎉</h1>
+
+<div style="font-size:120px;">
+🥣
+</div>
+
+<div style="font-size:60px;">
+🍪 🍪 🍪 🍪
+</div>
+
+<h2>Enjoy your cookies!</h2>
+
+</div>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
